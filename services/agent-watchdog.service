@@ -1,0 +1,8 @@
+[Unit]
+Description=Check that the AI agent bot responds
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/shedwarden/alert.conf
+StateDirectory=agent-watchdog
+ExecStart=/opt/shedwarden/services/agent-watchdog.sh

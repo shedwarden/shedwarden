@@ -1,0 +1,28 @@
+[Unit]
+Description=Discord bridge for the second AI agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agent2
+WorkingDirectory=/home/agent2
+# Read by systemd as root. The agent2 user cannot open this file.
+EnvironmentFile=/etc/shedwarden/bot2.conf
+Environment=HOME=/home/agent2 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/shedwarden/venv/bin/python /opt/shedwarden/bot/bot.py
+StateDirectory=agent2-bot
+# Lets members of the agent2 group edit the notes, for example in Obsidian.
+UMask=0002
+Restart=on-failure
+RestartSec=10
+
+# The agent sees its own home and nobody else's.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindPaths=/home/agent2
+ReadWritePaths=/home/agent2
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

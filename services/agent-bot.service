@@ -1,0 +1,28 @@
+[Unit]
+Description=Discord bridge for the AI agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agent
+WorkingDirectory=/home/agent
+# Read by systemd as root. The agent user cannot open this file.
+EnvironmentFile=/etc/shedwarden/bot.conf
+Environment=HOME=/home/agent PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/shedwarden/venv/bin/python /opt/shedwarden/bot/bot.py
+StateDirectory=agent-bot
+# Lets members of the agent group edit the notes, for example in Obsidian.
+UMask=0002
+Restart=on-failure
+RestartSec=10
+
+# The agent sees its own home and nobody else's.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindPaths=/home/agent
+ReadWritePaths=/home/agent
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
