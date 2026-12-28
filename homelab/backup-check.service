@@ -1,0 +1,7 @@
+[Unit]
+Description=Check that the last backup is recent
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/shedwarden/backup.conf
+ExecStart=/opt/shedwarden/homelab/backup-check.sh

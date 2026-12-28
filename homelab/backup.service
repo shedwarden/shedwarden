@@ -1,0 +1,12 @@
+[Unit]
+Description=Nightly encrypted backup
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/shedwarden/backup.conf
+StateDirectory=homelab-backup
+ExecStart=/opt/shedwarden/homelab/backup.sh
+Nice=15
+IOSchedulingClass=idle
