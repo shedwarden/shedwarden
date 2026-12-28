@@ -1,0 +1,16 @@
+{
+  "shedwarden-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/shedwarden/guard/guard.sh agy",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
