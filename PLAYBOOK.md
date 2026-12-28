@@ -44,7 +44,7 @@ A long conversation belongs to one model and one session. Files do not. So the k
 - **Notes** in `memory/`: facts, decisions and preferences, one topic per file, with date and source. The agent reads the index first and opens only what it needs.
 - **The register:** open jobs and their next step.
 
-Change the model or start a fresh conversation, and both are still there. Notes are plain Markdown with `[[links]]`, so Obsidian can open them. Read them now and then: a wrong note is repeated until someone corrects it.
+Change the model or start a fresh conversation, and both are still there. Notes are plain Markdown with `[[links]]`, so Obsidian can open them, on your computer and, with `sync/`, on your phone. Read them now and then: a wrong note is repeated until someone corrects it.
 
 Claude Code has its own hidden memory folder. The bridge switches it off, so there is one place to look.
 

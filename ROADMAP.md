@@ -8,7 +8,7 @@ Built:
 
 - An agent on Claude Code or Google's agy, each with its own guard test.
 - A shared channel where two agents from different providers check each other's work, with a hard limit against loops.
-- Notes in plain Markdown that stay on your machine when you change models, and open in Obsidian.
+- Notes in plain Markdown that stay on your machine when you change models, and open in Obsidian on your computer and phone.
 - A backup script, with one file restored on a clean Ubuntu machine.
 
 Still missing:
