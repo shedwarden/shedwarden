@@ -1,0 +1,34 @@
+# Shares one notes folder with your own devices over Tailscale, for Obsidian.
+# Settings come from /etc/shedwarden/sync.env. See README.md in this folder.
+name: ${SYNC_NAME:-shedwarden-sync}
+services:
+  webdav:
+    image: rclone/rclone:1.76.1
+    restart: unless-stopped
+    # Host network, so rclone itself listens on the one address in SYNC_ADDR
+    # and is started again if Tailscale is not ready yet after a reboot.
+    network_mode: host
+    user: "${SYNC_UID:?}:${SYNC_GID:?}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SYNC_ADDR: ${SYNC_ADDR:?}
+      RCLONE_USER: ${RCLONE_USER:?}
+      RCLONE_PASS: ${RCLONE_PASS:?}
+      RCLONE_CONFIG: /tmp/rclone.conf
+    tmpfs: ["/tmp"]
+    volumes:
+      # Only the notes, not the rest of the agent's workspace.
+      - ${SYNC_NOTES:-/home/agent/workspace/memory}:/data/${SYNC_VAULT:-memory}
+    entrypoint: ["sh", "-c"]
+    # Refuses any address that is not Tailscale's (100.x) or this machine only.
+    # umask 007 keeps new notes editable for the agent's group.
+    command:
+      - |
+        case "$$SYNC_ADDR" in
+          100.*:*|127.0.0.1:*) ;;
+          *) echo "SYNC_ADDR must be a Tailscale address, not '$$SYNC_ADDR'" >&2; exit 1 ;;
+        esac
+        umask 007
+        exec rclone serve webdav /data --addr "$$SYNC_ADDR" --dir-cache-time 5s --log-level NOTICE
